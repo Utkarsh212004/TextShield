@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextShield | AI Fake News, Spam & Phishing Detector</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --danger: #ef4444;
+      --safe: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 18px 48px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.95rem; }
+    .hero p { margin: 0 0 14px; color: #cbd5e1; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .panel.active { display: block; }
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .sample-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .sample-btn:hover { border-color: var(--accent); }
+    textarea, input[type="text"] {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .primary-btn {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .verdict {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border-left: 6px solid;
+    }
+    .verdict.danger { background: rgba(127, 29, 29, 0.55); border-color: var(--danger); }
+    .verdict.safe { background: rgba(20, 83, 45, 0.55); border-color: var(--safe); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip-red {
+      background: rgba(239,68,68,0.18); color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.4);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .chip-green {
+      background: rgba(34,197,94,0.18); color: #86efac;
+      border: 1px solid rgba(34,197,94,0.4);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-val { font-size: 1.55rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); }
+    .footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    a { color: #60a5fa; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>🛡️ TextShield — AI Fake News, Spam &amp; Phishing Detector</h1>
+    <p>MCA Major Project by Utkarsh Jain (JECRC University) • Live browser inference powered by trained TF-IDF &amp; Logistic Regression weights.</p>
+    <div class="badges">
+      <span class="badge">📰 Fake News &amp; SMS</span>
+      <span class="badge">📧 Email Phishing Audit</span>
+      <span class="badge">🔍 Explainable AI Weights</span>
+      <span class="badge">🐍 Full Streamlit + OCR Repo on GitHub</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('news', this)">📰 News &amp; SMS Detector</button>
+    <button class="tab-btn" onclick="switchTab('email', this)">📧 Email Phishing Detector</button>
+    <button class="tab-btn" onclick="switchTab('insights', this)">📊 Model Metrics</button>
+  </div>
+
+  <div id="tab-news" class="panel active">
+    <div class="samples">
+      <button class="sample-btn" onclick="setNewsSample('spam')">🚨 Spam SMS</button>
+      <button class="sample-btn" onclick="setNewsSample('fake')">⚠️ Fake News</button>
+      <button class="sample-btn" onclick="setNewsSample('genuine')">✅ Genuine News</button>
+      <button class="sample-btn" onclick="setNewsSample('normal')">💬 Normal Message</button>
+    </div>
+    <textarea id="newsInput" rows="5" placeholder="Paste any English news headline, paragraph, or SMS here..."></textarea>
+    <button class="primary-btn" onclick="runNewsCheck()">🔍 Analyze Text</button>
+    <div id="newsResult"></div>
+  </div>
+
+  <div id="tab-email" class="panel">
+    <div class="samples">
+      <button class="sample-btn" onclick="setEmailSample('phish')">🎣 Phishing Bank Email</button>
+      <button class="sample-btn" onclick="setEmailSample('lottery')">🎁 Lottery Scam Email</button>
+      <button class="sample-btn" onclick="setEmailSample('genuine')">💼 Genuine University Email</button>
+    </div>
+    <input type="text" id="emailSender" placeholder="Sender email (e.g. security@hdfc-verify88.gmail.com)" />
+    <input type="text" id="emailSubject" placeholder="Email subject" />
+    <textarea id="emailBody" rows="5" placeholder="Paste email body here..."></textarea>
+    <button class="primary-btn" onclick="runEmailCheck()">🛡️ Scan Email</button>
+    <div id="emailResult"></div>
+  </div>
+
+  <div id="tab-insights" class="panel">
+    <div class="grid-2" id="metricsGrid"></div>
+    <p style="color:#94a3b8; margin-top:16px;">
+      Note: For Image/Screenshot OCR prediction and Batch CSV scanning, run the full Python Streamlit app locally from
+      <a href="https://github.com/Utkarsh212004/TextShield" target="_blank">github.com/Utkarsh212004/TextShield</a>.
+    </p>
+  </div>
+
+  <div class="footer">
+    <a href="https://github.com/Utkarsh212004/TextShield" target="_blank">View Source Code &amp; Streamlit App on GitHub</a> •
+    Predictions are statistical ML estimates, not verified facts.
+  </div>
+</div>
+
+<script>
+const MODEL = {"intercept": -0.061229, "vocab": {"subject": [2.130769, 0.168996], "interview": [4.025713, 0.048085], "confirm": [2.979157, -0.670024], "softwar": [4.676301, -0.494085], "intern": [4.52215, -0.358634], "role": [4.676301, -0.494085], "dear": [3.620248, -0.318856], "candid": [4.676301, -0.494085], "technic": [4.676301, -0.494085], "discuss": [3.695471, -1.132435], "pune": [4.487059, -0.694567], "engin": [4.676301, -0.494085], "team": [3.71122, -1.226893], "schedul": [3.72722, -1.07697], "friday": [3.605859, -1.309622], "miss": [4.047692, -0.866172], "machin": [4.388619, -0.617418], "learn": [4.388619, -0.617418], "lectur": [3.6647, -1.376985], "pm": [3.279644, -1.410428], "wednesday": [3.605859, -1.296075], "two": [3.092181, -2.115652], "topic": [4.676301, -0.539749], "cover": [4.676301, -0.539749], "state": [4.676301, -0.626306], "govern": [3.695471, 0.170747], "announc": [4.070165, -0.86631], "new": [3.459905, -0.732203], "rule": [4.676301, -0.626306], "public": [4.093154, -0.964065], "water": [4.558518, 0.416508], "suppli": [6.062595, -0.20599], "bengaluru": [4.71886, -0.622009], "monday": [3.649662, -1.24396], "offici": [3.229382, -1.682142], "said": [4.093154, -0.942412], "notic": [3.620248, -0.453221], "meet": [3.497646, -1.031547], "project": [3.71122, -1.148599], "guid": [4.963983, -0.520093], "next": [3.269387, -1.521254], "note": [3.050333, -0.626391], "doctor": [4.093154, 0.984373], "stun": [4.71886, 0.528533], "daili": [3.209964, 1.610761], "garlic": [5.65713, 0.272275], "routin": [4.71886, 0.528533], "revers": [4.71886, 0.528533], "age": [4.71886, 0.528533], "day": [3.163007, 0.346587], "media": [3.459905, 1.548294], "hide": [3.811303, 1.216601], "cure": [3.743481, 1.233193], "pleas": [2.742367, -1.423295], "read": [3.793911, 0.394569], "alert": [4.004207, 0.881452], "bank": [3.510549, 1.219649], "account": [3.092181, 1.605333], "need": [3.743481, 1.056817], "immedi": [2.623246, 2.416677], "verif": [4.635479, 0.427205], "share": [4.093154, 0.741236], "pin": [4.635479, 0.427205], "avoid": [3.983153, 0.741798], "suspens": [4.635479, 0.427205], "win": [3.649662, 1.565266], "brand": [4.909916, 0.504828], "laptop": [5.289405, 0.342446], "limit": [4.909916, 0.504828], "offer": [3.163007, 1.495062], "click": [3.695471, 1.337323], "claim": [3.377018, 1.584195], "prize": [4.52215, 0.717035], "miracl": [4.635479, 0.844098], "ginger": [5.021141, 0.489059], "tea": [4.676301, 0.64663], "destroy": [4.635479, 0.844098], "fever": [5.215297, 0.433606], "big": [4.635479, 0.844098], "compani": [4.635479, 0.844098], "want": [4.635479, 0.844098], "know": [4.635479, 0.844098], "updat": [3.591675, 0.20655], "seminar": [4.858622, -0.389237], "present": [4.420367, -1.079569], "guidelin": [4.858622, -0.389237], "hello": [3.388446, -0.014669], "everyon": [4.858622, -0.389237], "student": [4.140782, -0.656848], "get": [4.047692, -0.02031], "ten": [4.858622, -0.389237], "minut": [4.858622, -0.389237], "thursday": [3.6647, -1.248077], "lab": [3.962534, -1.151589], "assign": [5.146304, -0.349927], "demonstr": [4.858622, -0.389237], "work": [3.829003, -0.882085], "special": [4.676301, 0.43736], "cash": [4.453157, 0.547375], "reward": [3.109422, 1.6325], "rupe": [3.04217, 1.536097], "credit": [4.676301, 0.43736], "free": [2.956515, 1.845307], "citi": [4.165475, -0.957935], "council": [4.809832, -0.617443], "mumbai": [4.963983, -0.546815], "approv": [4.140782, -0.122815], "budget": [4.809832, -0.617443], "road": [4.809832, -0.617443], "repair": [4.809832, -0.617443], "long": [4.809832, -0.617443], "tuesday": [3.649662, -1.293228], "remind": [4.216768, -0.720164], "univers": [4.116685, -0.762854], "hyderabad": [4.327994, -0.7264], "publish": [3.776817, -1.163421], "semest": [4.71886, -0.505411], "result": [4.71886, -0.505411], "websit": [4.71886, -0.505411], "entri": [4.676301, 0.586798], "tablet": [5.551769, 0.275604], "gift": [3.71122, 1.013628], "voucher": [4.388619, 0.826725], "text": [4.676301, 0.586798], "term": [4.676301, 0.586798], "appli": [4.070165, 0.842152], "select": [4.809832, 0.402244], "holiday": [5.551769, 0.276596], "packag": [5.551769, 0.276596], "repli": [4.190793, 0.764935], "ye": [4.809832, 0.402244], "receiv": [4.809832, 0.402244], "tax": [4.809832, 0.474784], "refund": [4.093154, 1.289442], "pend": [4.809832, 0.474784], "elig": [4.809832, 0.474784], "submit": [4.116685, 0.083135], "detail": [3.388446, 1.293476], "pan": [4.809832, 0.474784], "papaya": [5.369448, 0.367451], "seed": [5.369448, 0.367451], "railway": [4.809832, -0.379554], "ministri": [4.809832, -0.379554], "express": [4.809832, -0.379554], "train": [4.809832, -0.379554], "kolkata": [4.327994, -0.80921], "start": [4.093154, 0.158363], "saturday": [3.550289, -1.327989], "urgent": [3.811303, 0.988915], "block": [4.858622, 0.451114], "today": [3.523621, 0.183742], "verifi": [3.6647, 1.125506], "smartwatch": [5.456459, 0.360482], "hi": [3.847021, -0.449261], "algorithm": [4.676301, -0.57417], "class": [3.829003, -1.156184], "move": [4.809832, -0.562356], "bring": [4.809832, -0.562356], "report": [3.76001, -0.495702], "viral": [4.809832, 0.391641], "give": [4.299006, 0.688448], "everi": [4.809832, 0.391641], "citizen": [4.809832, 0.391641], "break": [4.558518, 0.76512], "scientist": [4.809832, 0.618006], "drink": [4.809832, 0.618006], "herbal": [5.774913, 0.236068], "asthma": [4.909916, 0.565927], "truth": [4.190793, 0.911161], "order": [4.676301, -0.987478], "dispatch": [4.676301, -0.987478], "arriv": [4.676301, -0.987478], "chennai": [4.270836, -0.83341], "author": [4.858622, -0.493633], "open": [4.858622, -0.493633], "librari": [4.190793, -1.08125], "near": [4.858622, -0.493633], "central": [4.858622, -0.493633], "park": [4.858622, -0.493633], "exam": [4.388619, -0.72635], "form": [5.289405, -0.319936], "send": [3.811303, -1.321713], "hall": [4.763312, -0.770473], "heavi": [4.858622, -0.46793], "rain": [4.858622, -0.46793], "expect": [4.858622, -0.46793], "weather": [4.858622, -0.46793], "depart": [4.270836, -0.747687], "lemon": [4.909916, 0.483575], "juic": [4.909916, 0.483575], "educ": [4.763312, -0.547976], "board": [4.858622, -0.510259], "revis": [4.858622, -0.510259], "data": [4.243437, -0.682996], "scienc": [4.243437, -0.682996], "timet": [4.858622, -0.510259], "portal": [4.858622, -0.510259], "mca": [4.763312, -0.373999], "major": [4.763312, -0.373999], "review": [4.116685, -0.621318], "comput": [4.763312, -0.373999], "regard": [4.763312, -0.373999], "faculti": [4.763312, -0.373999], "coordin": [4.763312, -0.373999], "file": [5.146304, -0.444985], "confer": [4.858622, -0.517467], "registr": [4.116685, -0.392764], "thank": [4.165475, -0.745266], "regist": [4.858622, -0.517467], "annual": [4.243437, -0.858964], "symposium": [4.858622, -0.517467], "badg": [4.858622, -0.517467], "readi": [4.858622, -0.517467], "desk": [4.858622, -0.517467], "book": [4.858622, -0.759921], "borrow": [4.858622, -0.379961], "due": [4.858622, -0.379961], "return": [4.858622, -0.379961], "may": [4.858622, -0.379961], "renew": [4.858622, -0.379961], "counter": [4.858622, -0.379961], "hour": [3.793911, 0.366532], "shock": [3.776817, 1.24618], "secret": [4.190793, 0.867509], "coconut": [5.65713, 0.263377], "habit": [4.909916, 0.436647], "diabet": [5.65713, 0.301562], "overnight": [4.909916, 0.436647], "refus": [4.909916, 0.436647], "green": [5.289405, 0.41524], "smoothi": [5.289405, 0.41524], "reschedul": [4.558518, -0.867438], "room": [4.558518, -0.867438], "attend": [3.829003, -1.250533], "sheet": [4.858622, -0.469669], "ai": [4.909916, -0.453841], "action": [4.635479, 0.44546], "requir": [4.004207, 0.897221], "netflix": [5.289405, 0.30492], "suspend": [4.635479, 0.44546], "custom": [4.635479, 0.44546], "unusu": [4.635479, 0.44546], "login": [4.004207, 0.897221], "activ": [4.635479, 0.44546], "password": [3.620248, 1.239009], "bill": [4.635479, 0.44546], "within": [4.635479, 0.44546], "exclus": [3.983153, 0.76754], "cashback": [4.596258, 0.345155], "code": [4.596258, 0.345155], "hey": [4.763312, -0.469516], "might": [4.763312, -0.469516], "could": [4.763312, -0.469516], "databas": [4.635479, -0.540603], "smartphon": [6.062595, 0.194099], "weekli": [4.093154, 0.184976], "sync": [4.809832, -0.348281], "let": [4.809832, -0.348281], "us": [4.809832, -0.348281], "test": [4.809832, -0.348281], "progress": [4.809832, -0.348281], "jaipur": [4.52215, -0.687385], "monthli": [5.021141, -0.395459], "summari": [5.021141, -0.395459], "find": [5.021141, -0.395459], "attach": [5.021141, -0.395459], "network": [5.021141, -0.410721], "campu": [5.021141, -0.395459], "contact": [5.021141, -0.395459], "offic": [5.021141, -0.395459], "discrep": [5.021141, -0.395459], "shop": [5.289405, 0.332681], "overdu": [4.676301, 0.439918], "invoic": [4.676301, 0.439918], "payment": [4.676301, 0.879835], "amazon": [5.551769, 0.239032], "subscript": [4.676301, 0.439918], "fail": [4.676301, 0.439918], "card": [4.216768, 0.702601], "penalti": [4.676301, 0.439918], "congratul": [4.558518, 0.87223], "final": [4.71886, 0.55765], "warn": [4.71886, 0.55765], "mailbox": [4.71886, 0.55765], "storag": [4.71886, 0.55765], "full": [4.71886, 0.55765], "email": [4.558518, 0.658824], "perman": [4.71886, 0.55765], "delet": [4.71886, 0.55765], "unless": [4.71886, 0.55765], "local": [4.963983, -0.47613], "financ": [5.908444, -0.20555], "across": [4.963983, -0.47613], "district": [4.963983, -0.47613], "delhi": [4.558518, -0.663339], "joint": [5.551769, 0.29641], "pain": [5.551769, 0.29641], "microsoft": [5.774913, 0.190862], "draft": [5.215297, -0.427953], "job": [4.71886, 0.554946], "earn": [4.71886, 0.554946], "home": [4.71886, 0.554946], "pay": [4.71886, 0.554946], "small": [4.71886, 0.554946], "fee": [4.71886, 0.554946], "gold": [5.551769, 0.291184], "coin": [5.551769, 0.291184], "mainten": [4.963983, -0.715345], "server": [4.963983, -0.357672], "take": [4.963983, -0.357672], "place": [4.963983, -0.357672], "save": [4.963983, -0.357672], "beforehand": [4.963983, -0.357672], "python": [4.858622, -0.504197], "cloud": [4.763312, -0.530051], "news": [4.809832, 0.567906], "turmer": [5.146304, 0.430434], "milk": [4.763312, 0.588688], "ban": [5.908444, 0.232532], "reveal": [5.908444, 0.232532], "instant": [4.809832, 0.567906], "weight": [5.908444, 0.232532], "loss": [5.908444, 0.232532], "trick": [5.908444, 0.232532], "without": [4.140782, 0.97248], "diet": [5.908444, 0.232532], "secur": [4.71886, 0.60388], "reset": [4.71886, 0.60388], "someon": [4.71886, 0.60388], "tri": [4.71886, 0.60388], "access": [4.71886, 0.60388], "wallet": [4.71886, 0.60388], "otp": [4.71886, 0.60388], "credenti": [4.71886, 0.60388], "wire": [5.146304, 0.373348], "transfer": [5.146304, 0.373348], "request": [5.146304, 0.373348], "stuck": [5.146304, 0.373348], "buy": [5.146304, 0.373348], "worth": [5.146304, 0.373348], "asap": [5.146304, 0.373348], "call": [5.146304, 0.373348], "expos": [5.146304, 0.405097], "mainstream": [5.146304, 0.405097], "immun": [5.146304, 0.405097], "sbi": [5.65713, 0.200246], "slide": [5.081766, -0.426873], "health": [5.65713, -0.252738], "transport": [5.65713, -0.238224], "googl": [5.456459, 0.254282], "hot": [6.062595, 0.185881], "expert": [4.809832, 0.591376], "eat": [4.809832, 0.591376], "raw": [5.908444, 0.244027], "honey": [5.908444, 0.244027], "make": [4.809832, 0.591376], "lose": [4.809832, 0.591376], "kilo": [4.809832, 0.591376], "exercis": [4.809832, 0.591376], "hdfc": [5.551769, 0.207378], "iphon": [5.369448, 0.375313], "cancer": [5.908444, 0.241257], "unclaim": [6.244917, 0.164561], "lotteri": [6.244917, 0.164561], "usd": [6.244917, 0.164561], "address": [6.244917, 0.164561], "lucki": [6.244917, 0.164561], "draw": [6.244917, 0.164561], "number": [6.244917, 0.164561], "phone": [6.244917, 0.164561], "appl": [5.146304, 0.347875], "cider": [6.244917, 0.148236], "blood": [5.65713, 0.303122], "pressur": [5.65713, 0.303122], "warm": [5.774913, 0.230699], "paypal": [6.244917, 0.132255], "agricultur": [5.908444, -0.204224], "paneer": [5.65713, 0.310374], "curri": [5.65713, 0.310374], "urban": [6.062595, -0.180129], "develop": [6.062595, -0.180129]}, "stopwords": ["a", "about", "above", "after", "again", "against", "ain", "all", "am", "an", "and", "any", "are", "aren", "aren't", "as", "at", "be", "because", "been", "before", "being", "below", "between", "both", "but", "by", "can", "couldn", "couldn't", "d", "did", "didn", "didn't", "do", "does", "doesn", "doesn't", "doing", "don", "don't", "down", "during", "each", "few", "for", "from", "further", "had", "hadn", "hadn't", "has", "hasn", "hasn't", "have", "haven", "haven't", "having", "he", "he'd", "he'll", "he's", "her", "here", "hers", "herself", "him", "himself", "his", "how", "i", "i'd", "i'll", "i'm", "i've", "if", "in", "into", "is", "isn", "isn't", "it", "it'd", "it'll", "it's", "its", "itself", "just", "ll", "m", "ma", "me", "mightn", "mightn't", "more", "most", "mustn", "mustn't", "my", "myself", "needn", "needn't", "no", "nor", "not", "now", "o", "of", "off", "on", "once", "only", "or", "other", "our", "ours", "ourselves", "out", "over", "own", "re", "s", "same", "shan", "shan't", "she", "she'd", "she'll", "she's", "should", "should've", "shouldn", "shouldn't", "so", "some", "such", "t", "than", "that", "that'll", "the", "their", "theirs", "them", "themselves", "then", "there", "these", "they", "they'd", "they'll", "they're", "they've", "this", "those", "through", "to", "too", "under", "until", "up", "ve", "very", "was", "wasn", "wasn't", "we", "we'd", "we'll", "we're", "we've", "were", "weren", "weren't", "what", "when", "where", "which", "while", "who", "whom", "why", "will", "with", "won", "won't", "wouldn", "wouldn't", "y", "you", "you'd", "you'll", "you're", "you've", "your", "yours", "yourself", "yourselves"], "metrics": {"total_rows": 1184, "train_rows": 947, "test_rows": 237, "genuine_count": 598, "suspicious_count": 586, "vocab_size": 381, "accuracy": 1.0, "precision_genuine": 1.0, "recall_genuine": 1.0, "f1_genuine": 1.0, "precision_suspicious": 1.0, "recall_suspicious": 1.0, "f1_suspicious": 1.0, "confusion_matrix": [[120, 0], [0, 117]]}};
+const STOP_WORDS = new Set(MODEL.stopwords);
+
+function simplePorterLite(w) {
+  if (w.length <= 3) return w;
+  if (w.endsWith("ies") && w.length > 4) w = w.slice(0, -3) + "i";
+  else if (w.endsWith("sses")) w = w.slice(0, -2);
+  else if (w.endsWith("s") && !w.endsWith("ss")) w = w.slice(0, -1);
+  if (w.endsWith("ing") && w.length > 5) w = w.slice(0, -3);
+  else if (w.endsWith("ed") && w.length > 4) w = w.slice(0, -2);
+  else if (w.endsWith("ly") && w.length > 4) w = w.slice(0, -2);
+  if (w.endsWith("y") && w.length > 4) w = w.slice(0, -1) + "i";
+  return w;
+}
+
+function cleanTokens(text) {
+  const noLinks = String(text).toLowerCase().replace(/http\S+/g, " ");
+  const lettersOnly = noLinks.replace(/[^a-z\s]/g, " ");
+  return lettersOnly.split(/\s+/).filter(w => w && !STOP_WORDS.has(w)).map(simplePorterLite);
+}
+
+function predictText(text) {
+  const tokens = cleanTokens(text);
+  const tf = {};
+  for (const t of tokens) {
+    if (MODEL.vocab[t]) tf[t] = (tf[t] || 0) + 1;
+  }
+  // L2-normalized TF-IDF vector
+  let normSq = 0;
+  const tfidf = {};
+  for (const [t, cnt] of Object.entries(tf)) {
+    const val = cnt * MODEL.vocab[t][0];
+    tfidf[t] = val;
+    normSq += val * val;
+  }
+  const norm = Math.sqrt(normSq) || 1;
+  let z = MODEL.intercept;
+  const suspDrivers = [];
+  const genDrivers = [];
+  for (const [t, rawVal] of Object.entries(tfidf)) {
+    const x = rawVal / norm;
+    const w = MODEL.vocab[t][1];
+    const contrib = x * w;
+    z += contrib;
+    if (contrib > 0) suspDrivers.push([t, contrib]);
+    else if (contrib < 0) genDrivers.push([t, Math.abs(contrib)]);
+  }
+  suspDrivers.sort((a, b) => b[1] - a[1]);
+  genDrivers.sort((a, b) => b[1] - a[1]);
+  const probSusp = 1 / (1 + Math.exp(-z));
+  const pred = probSusp >= 0.5 ? 1 : 0;
+  return {
+    pred,
+    probSusp: (probSusp * 100).toFixed(1),
+    probGen: ((1 - probSusp) * 100).toFixed(1),
+    conf: ((pred === 1 ? probSusp : 1 - probSusp) * 100).toFixed(1),
+    suspDrivers: suspDrivers.slice(0, 6),
+    genDrivers: genDrivers.slice(0, 6),
+    tokens
+  };
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-" + name).classList.add("active");
+}
+
+function setNewsSample(kind) {
+  const samples = {
+    spam: "Congratulations! You have won a free prize. Click http://claim-now.com to claim your reward.",
+    fake: "Breaking: scientists confirm drinking hot water cures all diseases, doctors hide the truth from media.",
+    genuine: "The state government announced new rules for public transport on Monday, officials said.",
+    normal: "Hi, the AI class has been moved to 4 pm tomorrow. Please bring the project report."
+  };
+  document.getElementById("newsInput").value = samples[kind];
+}
+
+function setEmailSample(kind) {
+  const presets = {
+    phish: ["security@hdfc-verify88.gmail.com", "URGENT: Your HDFC Bank account has been suspended", "Verify your password and OTP immediately at http://auth-check-412.com within 24 hours."],
+    lottery: ["rewards@international-claim99.com", "Congratulations! Unclaimed Lottery Reward of 50000 USD", "Your email address won our lucky draw. Reply with your bank account number to claim your free prize today."],
+    genuine: ["coordinator@jecrcu.edu.in", "MCA Major Project Review Schedule", "Dear students, please submit your project report before Friday at 11 am in the computer lab."]
+  };
+  document.getElementById("emailSender").value = presets[kind][0];
+  document.getElementById("emailSubject").value = presets[kind][1];
+  document.getElementById("emailBody").value = presets[kind][2];
+}
+
+function renderDrivers(res) {
+  const sChips = res.suspDrivers.map(([w, s]) => `<span class="chip-red">${w} (+${s.toFixed(2)})</span>`).join("") || "<span style='color:#94a3b8'>None</span>";
+  const gChips = res.genDrivers.map(([w, s]) => `<span class="chip-green">${w} (-${s.toFixed(2)})</span>`).join("") || "<span style='color:#94a3b8'>None</span>";
+  return `<div class="grid-2">
+    <div class="stat-card"><div class="stat-lbl">Words pushing toward Suspicious</div><div class="chips">${sChips}</div></div>
+    <div class="stat-card"><div class="stat-lbl">Words pushing toward Genuine</div><div class="chips">${gChips}</div></div>
+  </div>`;
+}
+
+function runNewsCheck() {
+  const text = document.getElementById("newsInput").value.trim();
+  const out = document.getElementById("newsResult");
+  if (!text) {
+    out.innerHTML = `<div class="verdict danger">Please enter some text first.</div>`;
+    return;
+  }
+  const r = predictText(text);
+  const cls = r.pred === 1 ? "danger" : "safe";
+  const title = r.pred === 1 ? `🚨 Suspicious Content Detected (${r.conf}% Confidence)` : `✅ Looks Genuine (${r.conf}% Confidence)`;
+  out.innerHTML = `<div class="verdict ${cls}"><strong>${title}</strong><br><small>Suspicious: ${r.probSusp}% • Genuine: ${r.probGen}%</small></div>` + renderDrivers(r);
+}
+
+function runEmailCheck() {
+  const sender = document.getElementById("emailSender").value.trim().toLowerCase();
+  const subj = document.getElementById("emailSubject").value.trim();
+  const body = document.getElementById("emailBody").value.trim();
+  const out = document.getElementById("emailResult");
+  if (!subj && !body) {
+    out.innerHTML = `<div class="verdict danger">Please enter an email subject or body.</div>`;
+    return;
+  }
+  const r = predictText(`Subject: ${subj}. ${body}`);
+  const flags = [];
+  if (sender && /@/.test(sender)) {
+    const domain = sender.split("@")[1];
+    if (/\d/.test(domain) && /(paypal|amazon|hdfc|sbi|google|microsoft|bank)/.test(domain)) flags.push(`Lookalike/spoofed domain detected: ${domain}`);
+    if (/(gmail\.com|yahoo\.com|hotmail\.com)/.test(domain) && /(paypal|amazon|hdfc|sbi|bank)/.test(subj + " " + body)) flags.push(`Brand claim from free webmail (${domain})`);
+  }
+  if (/http\S+/i.test(body)) flags.push("Contains external link(s) — verify domain before clicking.");
+  const cls = (r.pred === 1 || flags.length >= 2) ? "danger" : "safe";
+  const title = cls === "danger" ? `🎣 Phishing / Spam Email Risk (${r.conf}% Confidence)` : `✅ Legitimate Email (${r.conf}% Confidence)`;
+  const flagHtml = flags.length ? `<ul>${flags.map(f => `<li>${f}</li>`).join("")}</ul>` : "";
+  out.innerHTML = `<div class="verdict ${cls}"><strong>${title}</strong>${flagHtml}</div>` + renderDrivers(r);
+}
+
+(function initMetrics() {
+  const m = MODEL.metrics;
+  document.getElementById("metricsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${m.total_rows}</div><div class="stat-lbl">Unique Dataset Rows</div></div>
+    <div class="stat-card"><div class="stat-val">${(m.accuracy * 100).toFixed(1)}%</div><div class="stat-lbl">Test Set Accuracy (${m.test_rows} samples)</div></div>
+    <div class="stat-card"><div class="stat-val">${m.f1_suspicious.toFixed(2)}</div><div class="stat-lbl">Suspicious F1-Score</div></div>
+    <div class="stat-card"><div class="stat-val">${m.vocab_size}</div><div class="stat-lbl">TF-IDF Vocabulary Size</div></div>
+  `;
+})();
+</script>
+</body>
+</html>

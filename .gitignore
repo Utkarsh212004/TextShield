@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Large data files (GitHub limit is 100 MB per file)
+dataset.csv
+*.csv
+data/
+
+# Editor files
+.vscode/
+.DS_Store

@@ -1,0 +1,25 @@
+{
+  "total_rows": 1184,
+  "train_rows": 947,
+  "test_rows": 237,
+  "genuine_count": 598,
+  "suspicious_count": 586,
+  "vocab_size": 381,
+  "accuracy": 1.0,
+  "precision_genuine": 1.0,
+  "recall_genuine": 1.0,
+  "f1_genuine": 1.0,
+  "precision_suspicious": 1.0,
+  "recall_suspicious": 1.0,
+  "f1_suspicious": 1.0,
+  "confusion_matrix": [
+    [
+      120,
+      0
+    ],
+    [
+      0,
+      117
+    ]
+  ]
+}
